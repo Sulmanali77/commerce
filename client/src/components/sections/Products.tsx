@@ -17,11 +17,15 @@ export function Products() {
       <div className="absolute left-0 right-0 bottom-0 top-[60%] sm:top-[65%] lg:top-[70%] bg-primary rounded-t-[3rem] z-0"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pb-12">
-
         <SectionTitle
           title="Explore Our Products"
           subtitle="Featured Catalog"
         />
+
+        {/* Added lorem text below heading */}
+        <p className="text-center text-gray-500 text-base md:text-lg leading-relaxed max-w-3xl mx-auto mb-12">
+          Discover our premium selection of products across multiple categories, carefully curated to meet the highest standards of quality and performance.
+        </p>
 
         {/* Filter Pills */}
         <div className="flex flex-wrap justify-center gap-3 mb-12">
@@ -30,8 +34,8 @@ export function Products() {
               key={filter}
               onClick={() => setActiveFilter(filter)}
               className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-200 ${activeFilter === filter
-                  ? "bg-dark-slate text-white shadow-md"
-                  : "bg-white text-muted-foreground border border-gray-200 hover:border-dark-slate hover:text-dark-slate"
+                ? "bg-dark-slate text-white shadow-md"
+                : "bg-white text-muted-foreground border border-gray-200 hover:border-dark-slate hover:text-dark-slate"
                 }`}
             >
               {filter}
@@ -42,7 +46,10 @@ export function Products() {
         {/* Products Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredProducts.map((product) => (
-            <div key={product.id} className="bg-white rounded-2xl border border-gray-100 overflow-hidden hover-elevate shadow-sm h-full flex flex-col">
+            <div
+              key={product.id}
+              className="bg-white rounded-2xl border border-gray-100 overflow-hidden hover-elevate shadow-sm h-full flex flex-col"
+            >
               <div className="h-64 overflow-hidden relative group shrink-0">
                 <img
                   src={product.image}
@@ -67,7 +74,6 @@ export function Products() {
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );
